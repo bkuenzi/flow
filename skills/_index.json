@@ -1,0 +1,7 @@
+[
+  { "slug": "code-review",       "title": "Code Review",         "description": "Review a PR for correctness, style, and CLAUDE.md compliance." },
+  { "slug": "pr-summary",        "title": "PR Summary",          "description": "Generate a concise PR description from a diff." },
+  { "slug": "slack-digest",      "title": "Slack Digest",        "description": "Summarize key threads from a Slack channel over a time window." },
+  { "slug": "clarity",           "title": "Clarity Scan",        "description": "Run the Clarity scanner and explain each violation." },
+  { "slug": "ground-synthesis",  "title": "Ground Synthesis",    "description": "Synthesize Slack + Notion activity into an updated ground.md." }
+]

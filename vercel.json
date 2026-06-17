@@ -1,0 +1,12 @@
+{
+  "buildCommand": "pnpm prisma generate && pnpm build",
+  "outputDirectory": ".next",
+  "installCommand": "pnpm install",
+  "framework": "nextjs",
+  "crons": [
+    {
+      "path": "/api/ground/synthesize",
+      "schedule": "0 13 * * *"
+    }
+  ]
+}

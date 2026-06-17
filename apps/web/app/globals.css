@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary:          #F06E1D;
+  --color-primary-hover:    #F58B44;
+  --color-primary-press:    #D4601A;
+  --color-primary-subtle:   #FEF0E6;
+  --color-surface:          #FDF5EB;
+  --color-surface-raised:   #FFFFFF;
+  --color-surface-subtle:   #F7EFE0;
+  --color-surface-dark:     #1A1B2E;
+  --color-text-primary:     #4B5161;
+  --color-text-secondary:   #7A8094;
+  --color-text-disabled:    #B0B5C4;
+  --color-text-inverse:     #FDF5EB;
+  --color-sky:              #52B6DE;
+  --color-sky-subtle:       #EBF7FD;
+  --color-success:          #4CAF82;
+  --color-success-subtle:   #EBF7F1;
+  --color-error:            #E85555;
+  --color-error-subtle:     #FDEAEA;
+  --color-warning:          #F4A72B;
+  --color-warning-subtle:   #FEF6E6;
+  --color-border:           #E8E0D0;
+  --color-border-subtle:    #F0E8D8;
+  --color-border-strong:    #C8BBA8;
+  --font-brand:  "Inter", system-ui, sans-serif;
+  --font-body:   "Inter", system-ui, sans-serif;
+  --font-mono:   "JetBrains Mono", "Fira Code", monospace;
+  --radius-sm:   8px;
+  --radius-base: 16px;
+  --radius-lg:   24px;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 1px 3px rgba(75,81,97,0.08), 0 1px 2px rgba(75,81,97,0.06);
+  --shadow-md: 0 4px 8px rgba(75,81,97,0.10), 0 2px 4px rgba(75,81,97,0.06);
+  --shadow-lg: 0 8px 24px rgba(75,81,97,0.12), 0 4px 8px rgba(75,81,97,0.08);
+  --duration-fast:     150ms;
+  --duration-base:     200ms;
+  --duration-moderate: 300ms;
+  --ease-standard:     cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --color-surface:          #1A1B2E;
+  --color-surface-raised:   #252637;
+  --color-surface-subtle:   #1E1F33;
+  --color-text-primary:     #FDF5EB;
+  --color-text-secondary:   #B0B5C4;
+  --color-border:           #323448;
+  --color-border-subtle:    #2A2B3D;
+  --color-border-strong:    #444660;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

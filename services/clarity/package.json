@@ -1,0 +1,19 @@
+{
+  "name": "clarity",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "scan": "tsx src/scanner.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "glob": "^11.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4.19.4",
+    "typescript": "*",
+    "vitest": "^2.1.9"
+  }
+}

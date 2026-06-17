@@ -1,0 +1,13 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Lint staged files
+npx lint-staged
+
+# Block edits to CLAUDE.md without the override flag
+if git diff --cached --name-only | grep -q "CLAUDE.md"; then
+  if [ -z "$ALLOW_CLAUDE_MD_CHANGE" ]; then
+    echo "ERROR: CLAUDE.md was modified. Set ALLOW_CLAUDE_MD_CHANGE=1 to allow this."
+    exit 1
+  fi
+fi

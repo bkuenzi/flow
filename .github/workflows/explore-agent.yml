@@ -1,0 +1,68 @@
+name: Explore Agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: Flow ExploreJob ID
+        required: true
+      repo:
+        description: Target repo (owner/repo)
+        required: true
+        default: bkuenzi/flow
+      issue_description:
+        description: Bug or task description
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  run:
+    name: Run agent
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.repo }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm --filter web exec prisma generate
+
+      - name: Apply fix and push branch
+        env:
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_DESCRIPTION: ${{ inputs.issue_description }}
+          JOB_ID: ${{ inputs.job_id }}
+          TARGET_REPO: ${{ inputs.repo }}
+          MODE: apply
+        run: node services/explore-agent/index.js
+
+      - name: Run tests (gate)
+        run: |
+          pnpm typecheck
+          pnpm lint
+          pnpm run --if-present test
+
+      - name: Open pull request
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_DESCRIPTION: ${{ inputs.issue_description }}
+          JOB_ID: ${{ inputs.job_id }}
+          TARGET_REPO: ${{ inputs.repo }}
+          MODE: open-pr
+        run: node services/explore-agent/index.js
