@@ -103,14 +103,14 @@ export async function getRunLogs(runId: string): Promise<string> {
   const jobsRes = await githubFetch(`/repos/${repoPath()}/actions/runs/${runId}/jobs`)
   if (!jobsRes.ok) return ''
   const jobs = (await jobsRes.json()) as { jobs: { id: number; name: string }[] }
-  const chunks: string[] = []
-  for (const job of jobs.jobs) {
-    const logRes = await githubFetch(`/repos/${repoPath()}/actions/jobs/${job.id}/logs`)
-    if (logRes.ok) {
-      chunks.push(`=== ${job.name} ===\n${await logRes.text()}`)
-    }
-  }
-  return chunks.join('\n\n')
+  const chunks = await Promise.all(
+    jobs.jobs.map(async (job) => {
+      const logRes = await githubFetch(`/repos/${repoPath()}/actions/jobs/${job.id}/logs`)
+      if (!logRes.ok) return null
+      return `=== ${job.name} ===\n${await logRes.text()}`
+    }),
+  )
+  return chunks.filter(Boolean).join('\n\n')
 }
 
 export interface PullRequestRef {
